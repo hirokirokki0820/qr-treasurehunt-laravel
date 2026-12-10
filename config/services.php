@@ -38,6 +38,10 @@ return [
         'client_id' => env('KOBAPP_CLIENT_ID', 'qr-takarasagashi'),
         'client_secret' => env('KOBAPP_CLIENT_SECRET'),
         'redirect_uri' => env('KOBAPP_REDIRECT_URI'),
+        // 受付の停止（2026年12月10日〜）：true のあいだは、トップなどにお知らせを出し、主催者として使えるのは管理者だけにする
+        'closed' => (bool) env('KOBAPP_CLOSED', false),
+        // お知らせから案内する「こばっち村」の入口
+        'village_url' => env('KOBAPP_VILLAGE_URL', 'https://kobacchi-village.com/'),
     ],
 
     'slack' => [

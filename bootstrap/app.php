@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\ShowClosedNotice;
 use App\Http\Middleware\UseHostSession;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -13,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(prepend: [UseHostSession::class]);
+        $middleware->web(prepend: [UseHostSession::class], append: [ShowClosedNotice::class]);
 
         $middleware->redirectGuestsTo(
             fn (Request $request) => $request->routeIs('play.*', 'treasure.*')
